@@ -1,24 +1,15 @@
 "use client";
 
-import { useActionState } from "react";
 import { motion } from "framer-motion";
 import { Loader2 } from "lucide-react";
-import {
-  submitContactAction,
-  type ContactActionState,
-} from "@/app/actions/contact";
 import { SiteContainer } from "@/components/site-container";
 import { siteConfig } from "@/config/site";
+import { useContactForm } from "@/hooks/use-contact-form";
 import { tapScale } from "@/components/motion/spring";
 import { buildBookingMailto } from "@/services/contact.service";
 
-const initialState: ContactActionState = { ok: null };
-
 export function BookingSection() {
-  const [state, formAction, pending] = useActionState(
-    submitContactAction,
-    initialState,
-  );
+  const { state, pending, handleSubmit } = useContactForm();
 
   return (
     <section
@@ -45,7 +36,7 @@ export function BookingSection() {
           </div>
 
           <motion.form
-            action={formAction}
+            onSubmit={handleSubmit}
             noValidate
             className="space-y-6 rounded-3xl border border-black/[0.06] bg-[#FAFAFA] p-6 shadow-sm sm:space-y-8 sm:p-8 md:col-span-8 md:col-start-3 md:p-10 lg:col-span-6 lg:col-start-4"
             initial={{ opacity: 0, y: 12 }}

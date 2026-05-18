@@ -1,0 +1,11 @@
+# Blueprint Render — Static Site
+# Publish Directory nel dashboard: out
+staticSites:
+  - name: bb-massimo-centro
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./out
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: NEXT_PUBLIC_SITE_URL
+        sync: false

@@ -1,25 +1,16 @@
 "use client";
 
-import { useActionState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Loader2 } from "lucide-react";
-import {
-  submitContactAction,
-  type ContactActionState,
-} from "@/app/actions/contact";
 import { SiteContainer } from "@/components/site-container";
 import { heroSpring } from "@/components/motion/spring";
+import { useContactForm } from "@/hooks/use-contact-form";
 import { PremiumBookingSuccess } from "@/components/premium/premium-booking-success";
 import { PremiumSubmitButton } from "@/components/premium/premium-submit-button";
 
-const initialState: ContactActionState = { ok: null };
-
 export function PremiumBooking() {
   const reduce = useReducedMotion() === true;
-  const [state, formAction, pending] = useActionState(
-    submitContactAction,
-    initialState,
-  );
+  const { state, pending, handleSubmit } = useContactForm();
 
   return (
     <section
@@ -47,7 +38,7 @@ export function PremiumBooking() {
           </motion.header>
 
           <motion.form
-            action={formAction}
+            onSubmit={handleSubmit}
             noValidate
             className="premium-panel space-y-6 rounded-[1.75rem] p-6 sm:space-y-8 sm:p-8 md:col-span-10 md:col-start-1 md:p-10 lg:col-span-8 lg:col-start-1"
             initial={reduce ? false : { opacity: 0, y: 20 }}

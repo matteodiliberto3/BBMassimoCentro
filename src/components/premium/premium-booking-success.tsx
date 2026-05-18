@@ -3,12 +3,12 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { siteConfig } from "@/config/site";
 import { buildBookingMailto } from "@/services/contact.service";
-import type { ContactActionState } from "@/app/actions/contact";
+import type { ContactFormState } from "@/services/contact.service";
 
 const easeOut = [0.23, 1, 0.32, 1] as const;
 
 type PremiumBookingSuccessProps = {
-  state: ContactActionState;
+  state: ContactFormState;
 };
 
 export function PremiumBookingSuccess({ state }: PremiumBookingSuccessProps) {

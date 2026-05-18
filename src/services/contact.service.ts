@@ -8,6 +8,11 @@ export type ContactPayload = {
   message: string;
 };
 
+export type ContactFormState =
+  | { ok: true; message: string; data?: ContactPayload }
+  | { ok: false; errors: Record<string, string> }
+  | { ok: null };
+
 export type ContactValidationSuccess = { success: true; data: ContactPayload };
 
 export type ContactValidationFailure = {
