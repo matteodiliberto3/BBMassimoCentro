@@ -1,17 +1,38 @@
-/** Immagini Unsplash distinte: hero = Palermo reale; card camere con fallback se il CDN non risponde. */
+/** Immagini Unsplash distinte: hero allineata a “casa / centro / premium”; fallback se il CDN non risponde. */
 const q = "auto=format&fit=crop&q=85";
 
-/** Vista aerea su Palermo e costa (Unsplash — ricerca “Palermo aerial”). */
-export const galleryHero = `https://images.unsplash.com/photo-1618225687595-75be91fc01d1?${q}&w=2400`;
+/**
+ * Tre direzioni visive consigliate (coerenza con il copy “casa · centro · premium”):
+ *
+ * **A — Attuale `galleryHero`:** facciata teatro / piazza nel centro — landmark, luce su pietra, senso “premium urbano”.
+ * **B — Alternativa:** vicolo o prospetto barocco stretto — “centro storico” letterale; cercare Unsplash “Palermo old town street”.
+ * **C — Alternativa:** interno boutique caldo (letto, luce naturale) — “casa” e ospitalità; es. stessa famiglia delle foto camere ma formato orizzontale 2400px.
+ *
+ * Per cambiare direzione: sostituisci `galleryHero` con URL coerente e aggiorna `galleryHeroAlt`.
+ */
 
-/** Teatro Politeama Garibaldi / piazza teatri, Palermo (Unsplash — Dmitry Romanoff). */
-export const galleryHeroFallback = `https://images.unsplash.com/photo-1749835059724-82154b0d8573?${q}&w=2400`;
+/** Teatro Politeama / piazza teatri, Palermo (centro, architettura civica). */
+export const galleryHero = `https://images.unsplash.com/photo-1749835059724-82154b0d8573?${q}&w=2400`;
+
+/** Vista aerea sul tessuto urbano di Palermo (seconda scelta se la primaria non carica). */
+export const galleryHeroFallback = `https://images.unsplash.com/photo-1618225687595-75be91fc01d1?${q}&w=2400`;
 
 export const galleryHeroAlt =
-  "Vista aerea di Palermo con il tessuto urbano e il mare sullo sfondo";
+  "Facciata del Teatro Politeama Garibaldi e piazza nel centro di Palermo";
 
 export const galleryHeroFallbackAlt =
-  "Facciata del Teatro Politeama Garibaldi, piazza centrale di Palermo";
+  "Vista aerea di Palermo con il tessuto urbano e il mare sullo sfondo";
+
+/** Hero route /premium: interno boutique (distinto dalla facciata del sito standard). */
+export const galleryHeroPremium = `https://images.unsplash.com/photo-1618773928121-c32242e63f39?${q}&w=2400`;
+
+export const galleryHeroPremiumFallback = `https://images.unsplash.com/photo-1586105251267-72a756497a88?${q}&w=2400`;
+
+export const galleryHeroPremiumAlt =
+  "Interno boutique luminoso con letto matrimoniale e luce naturale";
+
+export const galleryHeroPremiumFallbackAlt =
+  "Camera minimal con piante e atmosfera calda";
 
 export const galleryRooms = [
   {

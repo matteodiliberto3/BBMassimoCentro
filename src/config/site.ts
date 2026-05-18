@@ -9,7 +9,8 @@ const rawWa = process.env.NEXT_PUBLIC_BNB_WHATSAPP_E164?.replace(/\D/g, "") ?? "
 
 export const siteConfig = {
   name: "B&B Massimo Centro",
-  tagline: "Sentirsi a casa, nel cuore di Palermo.",
+  tagline:
+    "Nel cuore antico di Palermo, silenzio, luce e una casa che sembra sempre tua.",
   description:
     "Ospitalità boutique nel centro di Palermo, su Via Mariano Stabile. Camere curate, colazione e accoglienza familiare.",
   city: "Palermo",

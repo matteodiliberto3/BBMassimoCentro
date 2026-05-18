@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Playfair_Display } from "next/font/google";
 import "./globals.css";
+import { RouteThemeTransition } from "@/components/route-theme-transition";
 import { siteConfig } from "@/config/site";
 
 const geistSans = Geist({
@@ -74,7 +75,7 @@ export default function RootLayout({
         >
           Vai al contenuto
         </a>
-        {children}
+        <RouteThemeTransition>{children}</RouteThemeTransition>
       </body>
     </html>
   );

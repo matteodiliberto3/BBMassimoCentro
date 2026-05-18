@@ -2,8 +2,10 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { consumeSkipStandardHeroEnter } from "@/config/route-theme";
 import { motion, useReducedMotion } from "framer-motion";
-import { heroSpring, tapScale } from "@/components/motion/spring";
+import { tapScale } from "@/components/motion/spring";
+import { SiteContainer } from "@/components/site-container";
 import { siteConfig } from "@/config/site";
 import {
   galleryHero,
@@ -12,30 +14,65 @@ import {
   galleryHeroFallbackAlt,
 } from "@/config/gallery";
 
+/** Titolo hero (sito standard): come layout originale, non usa `siteConfig.tagline` (anche in premium). */
+const HERO_HEADLINE = "Sentirsi a casa, nel cuore di Palermo.";
+
+const HERO_LEAD =
+  "Camere silenziose nel centro, colazione curata e ospitalità familiare. Su Via Mariano Stabile, a pochi minuti da Politeama e dai quartieri più vivi.";
+
+const easeOrganic: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
 const container = {
   hidden: {},
   show: {
-    transition: { staggerChildren: 0.08, delayChildren: 0.06 },
+    transition: { staggerChildren: 0.11, delayChildren: 0.06 },
   },
 };
 
-const item = {
-  hidden: { opacity: 0, y: 18 },
+const eyebrowVariant = {
+  hidden: { opacity: 0, y: 6 },
   show: {
     opacity: 1,
     y: 0,
-    transition: heroSpring,
+    transition: { duration: 0.38, ease: easeOrganic },
+  },
+};
+
+const titleVariant = {
+  hidden: { opacity: 0 },
+  show: {
+    opacity: 1,
+    transition: { duration: 0.6, ease: easeOrganic },
+  },
+};
+
+const leadVariant = {
+  hidden: { opacity: 0 },
+  show: {
+    opacity: 1,
+    transition: { duration: 0.44, ease: easeOrganic },
+  },
+};
+
+const ctaVariant = {
+  hidden: { opacity: 0, y: 12 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: easeOrganic, delay: 0.1 },
   },
 };
 
 export function Hero() {
   const reduce = useReducedMotion();
   const [heroSrc, setHeroSrc] = useState(galleryHero);
+  const [skipEnter] = useState(() => consumeSkipStandardHeroEnter());
+  const instantEnter = reduce || skipEnter;
 
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative flex min-h-[100dvh] items-end overflow-hidden bg-[#1A1A1A] pb-28 pt-24 sm:pb-24 md:items-center md:pb-20"
+      className="relative flex min-h-dvh flex-col justify-end overflow-hidden bg-[#141210] pb-20 pt-28 sm:pb-24 sm:pt-32 md:justify-center md:pb-28 md:pt-32"
     >
       <div className="absolute inset-0">
         <Image
@@ -57,59 +94,58 @@ export function Hero() {
           sizes="100vw"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-t from-[#1A1A1A]/92 via-[#1A1A1A]/45 to-[#1A1A1A]/25"
+          className="absolute inset-0 bg-linear-to-b from-black/40 via-black/25 to-black/55"
           aria-hidden
         />
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6">
+      <SiteContainer className="relative z-10 text-left">
         <motion.div
-          variants={reduce ? undefined : container}
-          initial={reduce ? { opacity: 1, y: 0 } : "hidden"}
-          animate={reduce ? { opacity: 1, y: 0 } : "show"}
-          className="max-w-2xl space-y-6 text-[#FAFAFA]"
+          variants={instantEnter ? undefined : container}
+          initial={instantEnter ? "show" : "hidden"}
+          animate="show"
+          className="max-w-2xl pb-4 md:pb-0"
         >
           <motion.p
-            variants={reduce ? undefined : item}
-            className="text-sm font-medium uppercase tracking-[0.22em] text-[#FAFAFA]/80"
+            variants={instantEnter ? undefined : eyebrowVariant}
+            className="text-[0.6875rem] font-medium uppercase tracking-[0.22em] text-white/85 sm:text-xs"
           >
             Boutique stay · {siteConfig.city}
           </motion.p>
           <motion.h1
             id="hero-heading"
-            variants={reduce ? undefined : item}
-            className="font-serif text-4xl leading-[1.12] tracking-tight sm:text-5xl md:text-6xl"
+            variants={instantEnter ? undefined : titleVariant}
+            className="mt-4 text-balance font-serif text-[clamp(1.875rem,1.35rem+2.2vw,3.25rem)] font-normal leading-[1.12] tracking-tight text-white sm:mt-5"
           >
-            {siteConfig.tagline}
+            {HERO_HEADLINE}
           </motion.h1>
           <motion.p
-            variants={reduce ? undefined : item}
-            className="max-w-xl text-lg leading-relaxed text-[#FAFAFA]/85 sm:text-xl"
+            variants={instantEnter ? undefined : leadVariant}
+            className="mt-5 max-w-prose text-pretty font-sans text-base leading-relaxed text-white/92 sm:mt-6 sm:text-lg"
           >
-            Camere silenziose nel centro, colazione curata e ospitalità familiare.
-            Su Via Mariano Stabile, a pochi minuti da Politeama e dai quartieri più vivi.
+            {HERO_LEAD}
           </motion.p>
           <motion.div
-            variants={reduce ? undefined : item}
-            className="flex flex-wrap gap-3 pt-2"
+            variants={instantEnter ? undefined : ctaVariant}
+            className="mt-8 flex flex-wrap gap-3 sm:mt-10"
           >
             <motion.a
               href="#prenota"
               whileTap={{ scale: tapScale }}
-              className="inline-flex min-h-[52px] min-w-[52px] items-center justify-center rounded-full bg-[#FAFAFA] px-8 text-base font-semibold text-[#1A1A1A] shadow-lg shadow-black/20 transition-shadow hover:shadow-[0_0_0_1px_rgba(250,250,250,0.2),0_12px_40px_rgba(0,0,0,0.35)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B9A84] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1A1A1A]"
+              className="inline-flex min-h-[48px] min-w-[48px] items-center justify-center rounded-full bg-white px-7 text-[0.9375rem] font-semibold text-[#141210] shadow-md shadow-black/20 transition-shadow hover:shadow-lg hover:shadow-black/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/60 sm:min-h-[52px] sm:px-8 sm:text-base"
             >
               Prenota il soggiorno
             </motion.a>
             <motion.a
               href="#camere"
               whileTap={{ scale: tapScale }}
-              className="inline-flex min-h-[52px] min-w-[52px] items-center justify-center rounded-full border border-white/35 bg-white/5 px-8 text-base font-semibold text-[#FAFAFA] backdrop-blur-sm transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8B9A84] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1A1A1A]"
+              className="inline-flex min-h-[48px] min-w-[48px] items-center justify-center rounded-full border border-white/35 bg-black/15 px-7 text-[0.9375rem] font-semibold text-white backdrop-blur-sm transition-colors hover:bg-black/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/60 sm:min-h-[52px] sm:px-8 sm:text-base"
             >
               Scopri le camere
             </motion.a>
           </motion.div>
         </motion.div>
-      </div>
+      </SiteContainer>
     </section>
   );
 }

@@ -7,6 +7,7 @@ import {
   submitContactAction,
   type ContactActionState,
 } from "@/app/actions/contact";
+import { SiteContainer } from "@/components/site-container";
 import { siteConfig } from "@/config/site";
 import { tapScale } from "@/components/motion/spring";
 import { buildBookingMailto } from "@/services/contact.service";
@@ -23,34 +24,35 @@ export function BookingSection() {
     <section
       id="prenota"
       aria-labelledby="prenota-heading"
-      className="scroll-mt-24 bg-[#F3F1EC] py-20 sm:py-28"
+      className="scroll-mt-24 bg-[#F3F1EC] py-20 sm:py-24 lg:py-28"
     >
-      <div className="mx-auto max-w-3xl px-4 sm:px-6">
-        <div className="mb-10 space-y-4 text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#8B9A84]">
-            Prenotazione
-          </p>
-          <h2
-            id="prenota-heading"
-            className="font-serif text-3xl tracking-tight text-[#1A1A1A] sm:text-4xl md:text-5xl"
-          >
-            Un solo passo per iniziare
-          </h2>
-          <p className="mx-auto max-w-xl text-lg leading-relaxed text-[#1A1A1A]/70">
-            Compila il modulo con date e preferenze: ti risponderemo per
-            confermare disponibilità, tariffa e dettagli di check-in.
-          </p>
-        </div>
+      <SiteContainer>
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-x-8 md:gap-y-10 lg:gap-x-10">
+          <div className="space-y-4 text-center md:col-span-10 md:col-start-2 md:space-y-6">
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#8B9A84]">
+              Prenotazione
+            </p>
+            <h2
+              id="prenota-heading"
+              className="font-serif text-3xl tracking-tight text-[#1A1A1A] sm:text-4xl md:text-5xl"
+            >
+              Un solo passo per iniziare
+            </h2>
+            <p className="mx-auto max-w-2xl text-lg leading-relaxed text-[#1A1A1A]/70 md:text-xl">
+              Compila il modulo con date e preferenze: ti risponderemo per
+              confermare disponibilità, tariffa e dettagli di check-in.
+            </p>
+          </div>
 
-        <motion.form
-          action={formAction}
-          noValidate
-          className="space-y-6 rounded-3xl border border-black/[0.06] bg-[#FAFAFA] p-6 shadow-sm sm:p-10"
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ type: "spring", stiffness: 120, damping: 22 }}
-        >
+          <motion.form
+            action={formAction}
+            noValidate
+            className="space-y-6 rounded-3xl border border-black/[0.06] bg-[#FAFAFA] p-6 shadow-sm sm:space-y-8 sm:p-8 md:col-span-8 md:col-start-3 md:p-10 lg:col-span-6 lg:col-start-4"
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ type: "spring", stiffness: 120, damping: 22 }}
+          >
           <div className="grid gap-6 sm:grid-cols-2">
             <Field
               id="name"
@@ -171,6 +173,7 @@ export function BookingSection() {
           </motion.button>
         </motion.form>
       </div>
+    </SiteContainer>
     </section>
   );
 }

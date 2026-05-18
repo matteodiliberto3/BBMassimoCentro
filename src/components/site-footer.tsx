@@ -1,10 +1,11 @@
 import { InstagramIcon } from "@/components/icons/instagram-icon";
+import { SiteContainer } from "@/components/site-container";
 import { siteConfig } from "@/config/site";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-black/[0.06] bg-[#1A1A1A] py-14 text-[#FAFAFA]">
-      <div className="mx-auto flex max-w-6xl flex-col gap-10 px-4 sm:flex-row sm:items-start sm:justify-between sm:px-6">
+    <footer className="border-t border-black/[0.06] bg-[#1A1A1A] py-14 text-[#FAFAFA] sm:py-16">
+      <SiteContainer className="flex flex-col gap-10 sm:flex-row sm:items-start sm:justify-between">
         <div className="space-y-3">
           <p className="font-serif text-2xl tracking-tight">{siteConfig.name}</p>
           <p className="max-w-sm text-base leading-relaxed text-[#FAFAFA]/75">
@@ -28,10 +29,12 @@ export function SiteFooter() {
             Richiedi disponibilità
           </a>
         </div>
-      </div>
-      <p className="mx-auto mt-12 max-w-6xl px-4 text-center text-xs text-[#FAFAFA]/45 sm:px-6 sm:text-left">
-        © {new Date().getFullYear()} {siteConfig.name}. Tutti i diritti riservati.
-      </p>
+      </SiteContainer>
+      <SiteContainer className="mt-10 text-center text-xs text-[#FAFAFA]/45 sm:mt-12 sm:text-left">
+        <p>
+          © {new Date().getFullYear()} {siteConfig.name}. Tutti i diritti riservati.
+        </p>
+      </SiteContainer>
     </footer>
   );
 }
